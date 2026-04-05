@@ -1,8 +1,7 @@
-// ==================== Config ====================
+
 const API_KEY = "9f4065b3";
 const API_BASE = `https://www.omdbapi.com/?apikey=${API_KEY}`;
 
-// ==================== DOM Elements ====================
 const slidersContainer = document.querySelector(".sliders");
 const heroTitle = document.querySelector("#hero .container h1");
 const heroDetails = document.querySelector("#hero .container .details");
@@ -15,7 +14,6 @@ const nextBtn = document.querySelector("#nextBtn");
 let selectedMovie = null;
 let allMovies = [];
 
-// ==================== Hero ====================
 function resetHero() {
   overlay.style.background = "#000";
   heroTitle.textContent = "";
@@ -52,8 +50,6 @@ function updateBackground(movie) {
   };
   img.src = poster;
 }
-
-// ==================== States ====================
 function showLoading() {
   resetHero();
   slidersContainer.innerHTML = `
@@ -87,7 +83,6 @@ function showEmpty() {
   `;
 }
 
-// ==================== API ====================
 async function fetchMovies(query = "action") {
   showLoading();
   try {
@@ -117,8 +112,6 @@ async function fetchMovieDetails(imdbID, isSelected) {
     console.log("Failed to fetch movie details:", err);
   }
 }
-
-// ==================== Render ====================
 function renderMovies(movies) {
   slidersContainer.innerHTML = "";
   buttonsDiv.style.display = "block";
@@ -164,8 +157,6 @@ function createMovieCard(movie) {
 
   return card;
 }
-
-// ==================== Search ====================
 searchInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
     const query = searchInput.value.trim();
@@ -174,7 +165,6 @@ searchInput.addEventListener("keydown", (e) => {
 });
 
 
-// ==================== Carousel ====================
 prevBtn.addEventListener("click", () => {
   slidersContainer.scrollBy({ left: -300 });
 });
@@ -182,6 +172,4 @@ prevBtn.addEventListener("click", () => {
 nextBtn.addEventListener("click", () => {
   slidersContainer.scrollBy({ left: 300 });
 });
-
-// ==================== Init ====================
 fetchMovies();
