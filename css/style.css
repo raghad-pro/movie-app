@@ -1,0 +1,215 @@
+* {
+  scroll-behavior: smooth;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+:root{
+  --primary-color: orange;
+  --white-color: #fff;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #000;
+}
+.container {
+  width: 100%;
+}
+#mainHeader .container {
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#mainHeader .container .logo {
+  font-size: 15px;
+  color: var(--primary-color);
+  text-transform: uppercase;
+}
+#mainHeader .container .logo span,
+#hero .container .details span:first-child {
+  background-color: var(--primary-color);
+  padding: 10px;
+  font-weight: bold;
+  border-radius: 10px;
+  margin-right: 10px;
+  color: #000;
+  text-transform: uppercase;
+}
+#mainHeader .container .search {
+  position: relative;
+  color: var(--white-color);
+  width: 200px;
+}
+#mainHeader .container .search input {
+  padding: 15px 10px 10px 35px;
+  border-radius: 10px;
+  outline: none;
+  border: 2px solid var(--white-color);
+  background-color: transparent;
+  cursor: pointer;
+  caret-color: var(--white-color);
+  width: 100%;
+  color: var(--white-color);
+  font-size: 17px;
+}
+#mainHeader .container .search input::placeholder {
+  color: var(--white-color);
+  font-size: 18px;
+}
+#mainHeader .container .search i {
+  position: absolute;
+  left: 10px;
+  top: 45%;
+  transform: translateY(-50%);
+  color: var(--white-color);
+}
+#hero .container {
+  padding: 40px 20px;
+}
+#hero .container h1 {
+  color: var(--white-color);
+  font-size: 40px;
+  text-transform: capitalize;
+  font-weight: bold;
+}
+#hero .container .details {
+  margin: 10px;
+}
+#hero .container .details span {
+  color: rgb(245, 230, 230);
+  text-transform: capitalize;
+  line-height: 2;
+}
+#hero .container .details span:not(:first-child, :last-child) {
+  border-right: 2px solid rgb(245, 230, 230);;
+  padding-right: 10px;
+}
+#hero .container p {
+  margin-top: 30px;
+  line-height: 1.6;
+  color: rgb(245, 230, 230);
+}
+#slider .container {
+  margin: 20px;
+}
+.sliders {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 30px 10px;
+  scroll-behavior: smooth;
+  flex-wrap: nowrap;
+}
+
+.sliders::-webkit-scrollbar {
+  display: none;
+}
+
+.movie-card {
+  flex: 0 0 150px;
+  width: 150px;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.movie-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.movie-card:hover {
+  transform: scale(1.1);
+  z-index: 10;
+  border: 2px solid var(--primary-color);;
+}
+#slider .buttons {
+  margin-bottom: 10px;
+}
+
+#slider .buttons button {
+  background: #444;
+  color: var(--white-color);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#slider .buttons button:hover {
+  background: var(--primary-color);
+}
+.empty-state {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 15px;
+}
+
+.empty-state p:first-child {
+  font-size: 50px;
+}
+
+.empty-state p:nth-child(2) {
+  color: var(--white-color);
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.empty-state p:last-child {
+  color: gray;
+  font-size: 15px;
+}
+.state-message {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 15px;
+  text-align: center;
+}
+
+.state-message p:nth-child(2) {
+  color: var(--white-color);
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.state-message p:last-child {
+  color: gray;
+  font-size: 15px;
+}
+
+.state-message i {
+  font-size: 50px;
+  color: var(--primary-color);
+}
+
+.state-message p:first-child {
+  font-size: 50px;
+}
+@media (min-width: 768px) and (min-width: 1024px) {
+  #mainHeader .container .search {
+    width: 300px;
+  }
+  #hero .container {
+    width: 50%;
+  }
+  #mainHeader .container .logo {
+    font-size: 20px;
+  }
+  #hero .container h1 {
+    font-size: 60px;
+  }
+}
